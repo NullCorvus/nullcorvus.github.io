@@ -172,3 +172,9 @@ figcaption { color: var(--muted); font: 500 12px "JetBrains Mono", monospace; ma
 }
 .diagram.light { max-width: 760px; }
 .shots-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.shots-title { font: 500 14px "JetBrains Mono", monospace; color: var(--accent); margin: 26px 0 0; }
+.shots-title + .gallery { margin-top: 12px; }
+.gallery .chat { flex: .703 1 0; min-width: 0; }
+@media (max-width: 640px) {
+  .gallery .chat { flex: 1 1 100%; }
+}

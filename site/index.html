@@ -79,9 +79,9 @@
           <span class="badge private"><svg class="ic sm"><use href="#i-lock"/></svg>Private repo · code walkthrough available on request</span>
         </div>
 
-        <div class="arch" role="img" aria-label="Architecture: ChatGPT talks to an MCP server, which calls a FastAPI backend with PostgreSQL. A Flutter app and a React staff portal also use the backend.">
+        <div class="arch" role="img" aria-label="Architecture: ChatGPT and Claude talk to an MCP server, which calls a FastAPI backend with PostgreSQL. A Flutter app and a React staff portal also use the backend.">
           <div class="arch-col">
-            <div class="node client">ChatGPT</div>
+            <div class="node client">ChatGPT · Claude</div>
             <div class="node client">Flutter app</div>
             <div class="node client">React + TS staff portal</div>
           </div>
@@ -97,19 +97,26 @@
         </div>
 
         <ul class="points">
-          <li><strong>MCP server with 20+ tools</strong> that lets ChatGPT capture expenses, incomes and receipts. Every write goes through a confirmation form, so the model never saves data on its own.</li>
+          <li><strong>MCP server with 20+ tools</strong> that lets ChatGPT and Claude capture expenses, incomes and receipts. Every write goes through a confirmation form, so the model never saves data on its own.</li>
           <li><strong>Backend:</strong> FastAPI, SQLAlchemy, Alembic and PostgreSQL, with staff 2FA, Argon2 password hashing and rate limiting; tested with pytest and Hypothesis, type-checked with mypy, linted with Ruff.</li>
           <li><strong>Clients:</strong> Flutter/Dart mobile app and a React + TypeScript + Vite portal for support, admin and security-audit staff, tested with Vitest and Playwright end-to-end.</li>
           <li><strong>Product work:</strong> wrote the backlog and user stories, ran beta tests with 19 documented findings, and compared per-receipt AI cost across models (DeepSeek vs Gemini) to choose a primary and a fallback.</li>
         </ul>
 
+        <h4 class="shots-title">MCP server in ChatGPT and Claude</h4>
+        <div class="gallery mcp">
+          <figure class="chat"><a href="img/financeai-mcp-chatgpt.webp"><img src="img/financeai-mcp-chatgpt.webp" width="676" height="961" alt="ChatGPT conversation where the user asks to record two purchases and the Finance AI MCP server shows a review form before saving" loading="lazy" decoding="async"></a><figcaption>ChatGPT · Review before saving</figcaption></figure>
+          <figure class="chat"><a href="img/financeai-mcp-claude.webp"><img src="img/financeai-mcp-claude.webp" width="676" height="961" alt="Claude conversation where a quick expense is saved through the Finance AI MCP server, with an undo button" loading="lazy" decoding="async"></a><figcaption>Claude · Quick record with undo</figcaption></figure>
+          <figure class="chat"><a href="img/financeai-mcp-form.webp"><img src="img/financeai-mcp-form.webp" width="676" height="963" alt="Current Finance AI review form: new category, two expenses with their products and an income, with confirm and reject buttons" loading="lazy" decoding="async"></a><figcaption>Review form · current version</figcaption></figure>
+        </div>
+        <h4 class="shots-title">Mobile app and staff portal</h4>
         <div class="gallery">
-          <figure class="phone"><a href="img/financeai-home.webp"><img src="img/financeai-home.webp" width="390" height="844" alt="Finance AI mobile app home screen with demo balance, income, expenses and a budget warning" loading="lazy" decoding="async"></a><figcaption>App · Home</figcaption></figure>
-          <figure class="phone"><a href="img/financeai-movements.webp"><img src="img/financeai-movements.webp" width="390" height="844" alt="Finance AI mobile app list of demo expense records with filters" loading="lazy" decoding="async"></a><figcaption>App · Records</figcaption></figure>
-          <figure class="phone"><a href="img/financeai-budgets.webp"><img src="img/financeai-budgets.webp" width="390" height="844" alt="Finance AI mobile app budgets screen with progress bars near their limits" loading="lazy" decoding="async"></a><figcaption>App · Budgets</figcaption></figure>
+          <figure class="phone"><a href="img/financeai-home.webp"><img src="img/financeai-home.webp" width="585" height="1266" alt="Finance AI mobile app home screen with demo balance, income and expenses, a weekly spending insight and a month projection" loading="lazy" decoding="async"></a><figcaption>App · Home</figcaption></figure>
+          <figure class="phone"><a href="img/financeai-movements.webp"><img src="img/financeai-movements.webp" width="585" height="1266" alt="Finance AI mobile app records list where each demo expense is tagged by how it was captured: ChatGPT, Claude, AI or manual" loading="lazy" decoding="async"></a><figcaption>App · Records by source</figcaption></figure>
+          <figure class="phone"><a href="img/financeai-budgets.webp"><img src="img/financeai-budgets.webp" width="585" height="1266" alt="Finance AI mobile app budgets screen with monthly limits and a warning when one is close to its cap" loading="lazy" decoding="async"></a><figcaption>App · Budgets</figcaption></figure>
           <figure class="wide"><a href="img/financeai-staff-support.webp"><img src="img/financeai-staff-support.webp" width="1280" height="800" alt="Finance AI staff portal support queue with demo tickets that agents can claim" loading="lazy" decoding="async"></a><figcaption>Staff portal · Support queue</figcaption></figure>
         </div>
-        <p class="shots-note">Screenshots use synthetic demo data.</p>
+        <p class="shots-note">All screenshots use synthetic demo data. The ChatGPT and Claude captures come from our private test runs.</p>
         <p class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Flutter</span><span>Dart</span><span>React</span><span>TypeScript</span><span>MCP</span><span>Docker</span></p>
       </article>
 

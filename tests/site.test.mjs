@@ -70,7 +70,7 @@ test('every image file is used', () => {
 });
 
 test('every project shows a screenshot', () => {
-  for (const name of ['financeai-home', 'financeai-staff-support', 'datamodels-blocks', 'sifem-landing', 'wabot-settings', 'icetex-simulator']) {
+  for (const name of ['financeai-home', 'financeai-mcp-chatgpt', 'financeai-mcp-claude', 'financeai-mcp-form', 'financeai-staff-support', 'datamodels-blocks', 'sifem-landing', 'wabot-settings', 'icetex-simulator']) {
     assert.ok(html.includes(`img/${name}.webp`), `no screenshot: ${name}`);
   }
 });
