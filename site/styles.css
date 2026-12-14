@@ -178,3 +178,15 @@ figcaption { color: var(--muted); font: 500 12px "JetBrains Mono", monospace; ma
 @media (max-width: 640px) {
   .gallery .chat { flex: 1 1 100%; }
 }
+
+/* image loading: no alt-text flash while a lazy image is on its way */
+.gallery img, .diagram img, .card-img { color: transparent; background-color: var(--bg); }
+.diagram.light img { background-color: #fff; }
+.diagram.api img { background-color: #fff; }
+
+/* lightbox */
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(5, 6, 9, .88); backdrop-filter: blur(4px); }
+.lightbox img { display: block; max-width: 94vw; max-height: 92vh; width: auto; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.lightbox-close { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+.gallery a, .diagram a { cursor: zoom-in; }

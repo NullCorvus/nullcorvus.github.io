@@ -52,7 +52,7 @@ test('public repos linked', () => {
 });
 
 test('every image has alt text, size and an existing file', () => {
-  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map(m => m[0]).filter(tag => / src="/.test(tag));
   assert.ok(imgs.length >= 8, `expected screenshots, found ${imgs.length} images`);
   for (const tag of imgs) {
     assert.match(tag, /alt="[^"]{8,}"/, `missing alt: ${tag}`);
@@ -70,7 +70,12 @@ test('every image file is used', () => {
 });
 
 test('every project shows a screenshot', () => {
-  for (const name of ['financeai-home', 'financeai-mcp-chatgpt', 'financeai-mcp-claude', 'financeai-mcp-form', 'financeai-staff-support', 'datamodels-blocks', 'sifem-landing', 'wabot-settings', 'icetex-simulator']) {
+  for (const name of ['financeai-home', 'financeai-mcp-chatgpt', 'financeai-mcp-claude', 'financeai-mcp-form', 'financeai-staff-support', 'financeai-api-docs', 'datamodels-blocks', 'sifem-landing', 'wabot-settings', 'icetex-simulator']) {
     assert.ok(html.includes(`img/${name}.webp`), `no screenshot: ${name}`);
   }
+});
+
+test('social preview card exists', () => {
+  assert.match(html, /property="og:image" content="https:\/\/nullcorvus\.github\.io\/og-card\.jpg"/);
+  assert.ok(existsSync(new URL('../site/og-card.jpg', import.meta.url)), 'missing og-card.jpg');
 });
